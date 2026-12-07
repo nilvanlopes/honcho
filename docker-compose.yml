@@ -51,7 +51,7 @@ services:
       retries: 5
 
   embeddings:
-    image: ghcr.io/huggingface/text-embeddings-inference:cpu-latest@sha256:b6876bfefd122ff96dba694a86c18a28ec8aa97d55d57e52b47a2fb0dc1b56c1
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-latest@sha256:83cf30c2b32dcea10a2f09f51ee6728c10b7d25195cbe4927b8baa3d50c32024
     healthcheck:
       test: ["CMD", "curl", "--fail", "--silent", "--show-error", "--max-time", "4", "http://127.0.0.1/health"]
       interval: 30s
