@@ -89,7 +89,7 @@ services:
           memory: 2048M
 
   api:
-    image: ghcr.io/plastic-labs/honcho:v3.6.1@sha256:2ced1a958f14c128ddb05e68deb549f9281681e44595a7a3c34adebf5b432b16
+    image: ghcr.io/plastic-labs/honcho:v3.8.0@sha256:4ceff9c31676929e13bd88b880b5244c7d396e52b08a39147bc427126340d609
     command: ["sh", "docker/entrypoint.sh"]
     env_file: .env
     ports:
@@ -132,7 +132,7 @@ services:
       start_period: 60s
 
   deriver:
-    image: ghcr.io/plastic-labs/honcho:v3.6.1@sha256:2ced1a958f14c128ddb05e68deb549f9281681e44595a7a3c34adebf5b432b16
+    image: ghcr.io/plastic-labs/honcho:v3.8.0@sha256:4ceff9c31676929e13bd88b880b5244c7d396e52b08a39147bc427126340d609
     healthcheck:
       test: ["CMD", "/app/.venv/bin/python", "-c", "from pathlib import Path; import os; os.kill(1,0); assert b'src.deriver' in Path('/proc/1/cmdline').read_bytes()"]
       interval: 30s
